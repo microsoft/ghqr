@@ -174,6 +174,24 @@ Specify your hostname using either:
 - The `--hostname` / `-H` flag: `ghqr scan -o my-org -H mycompany.ghe.com`
 - The `GH_HOST` environment variable: `export GH_HOST=mycompany.ghe.com`
 
+### Proxy Configuration
+
+Starting with v.0.7.1, ghqr honors the standard proxy environment variables (and their lowercase forms) the same way as the `gh` CLI, for GitHub.com, GHE.com and GHES:
+
+| Variable | Purpose |
+|----------|---------|
+| `HTTPS_PROXY` | Proxy URL for HTTPS requests (all GitHub API calls), e.g. `http://proxy.example.com:8080` |
+| `HTTP_PROXY` | Proxy URL for plain HTTP requests (e.g. a lab GHES instance on `http://`) |
+| `NO_PROXY` | Comma-separated domains (each also matches its subdomains), IP addresses or CIDR ranges that bypass the proxy; `*` bypasses it for all hosts |
+
+```bash
+export HTTPS_PROXY=http://proxy.example.com:8080
+export NO_PROXY=ghes.internal.example.com
+ghqr scan -o my-org
+```
+
+Requests to `localhost` and loopback addresses never go through the proxy.
+
 ### Running Scans
 
 ```bash
@@ -368,6 +386,13 @@ If ghqr cannot connect to your GHES instance:
 3. The token must have `site_admin` scope for full scanning capabilities
 4. If some checks show "not available", the token may lack sufficient permissions — re-create with `site_admin` scope
 5. GHES instances behind a VPN or firewall require network access from the machine running ghqr
+
+### Network and Proxy Errors
+
+If a scan fails with `dial tcp ...: connect: connection timed out` or `i/o timeout`, the GitHub API host is not reachable directly from the machine running ghqr:
+
+1. If your network requires an outbound proxy, set `HTTPS_PROXY` (and `NO_PROXY` if needed) in the shell running ghqr — the same values the `gh` CLI uses (see [Proxy Configuration](#proxy-configuration))
+2. Otherwise, ensure your firewall allows outbound HTTPS (443) to the API host (`api.github.com`, `api.<subdomain>.ghe.com` or your GHES hostname)
 
 ### Rate Limiting
 
