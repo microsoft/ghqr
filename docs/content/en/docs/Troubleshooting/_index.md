@@ -29,6 +29,13 @@ If ghqr cannot connect to your GitHub Enterprise Server instance:
 4. If some checks show "not available", the token may lack sufficient permissions. Re-create the token with `site_admin` scope.
 5. GHES instances behind a VPN or firewall require network access from the machine running ghqr.
 
+## Network and Proxy Errors
+
+If a scan fails with `dial tcp ...: connect: connection timed out` or `i/o timeout`, the GitHub API host is not reachable directly from the machine running ghqr:
+
+1. If your network requires an outbound proxy, set `HTTPS_PROXY` (and `NO_PROXY` if needed) in the shell running ghqr — the same values the `gh` CLI uses (see [Usage - Proxy Configuration](../usage/#proxy-configuration)).
+2. Otherwise, ensure your firewall allows outbound HTTPS (443) to the API host (`api.github.com`, `api.<subdomain>.ghe.com` or your GHES hostname).
+
 ## Rate Limiting
 
 GitHub API has rate limits (5,000 requests/hour for REST, 5,000 points/hour for GraphQL). For large enterprises or organizations, ghqr handles rate limiting automatically with exponential backoff. If a scan is taking a long time, this is expected behavior for large environments.

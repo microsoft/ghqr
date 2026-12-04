@@ -60,6 +60,24 @@ Specify your hostname using either:
   ghqr scan -o my-org
   ```
 
+## Proxy Configuration
+
+Starting with v.0.7.1, ghqr honors the standard proxy environment variables (and their lowercase forms) the same way as the `gh` CLI, for GitHub.com, GHE.com and GHES:
+
+| Variable | Purpose |
+|----------|---------|
+| `HTTPS_PROXY` | Proxy URL for HTTPS requests (all GitHub API calls), e.g. `http://proxy.example.com:8080` |
+| `HTTP_PROXY` | Proxy URL for plain HTTP requests (e.g. a lab GHES instance on `http://`) |
+| `NO_PROXY` | Comma-separated domains (each also matches its subdomains), IP addresses or CIDR ranges that bypass the proxy; `*` bypasses it for all hosts |
+
+```bash
+export HTTPS_PROXY=http://proxy.example.com:8080
+export NO_PROXY=ghes.internal.example.com
+ghqr scan -o my-org
+```
+
+Requests to `localhost` and loopback addresses never go through the proxy.
+
 ## Running Scans
 
 ### Scan a Single Organization
