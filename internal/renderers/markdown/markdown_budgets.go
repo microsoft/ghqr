@@ -25,7 +25,7 @@ func generateBudgetOverview(report *renderers.ScanReport) string {
 	for name, data := range report.Enterprises {
 		budgets := extractBudgets(data)
 		if budgets == nil || !budgets.Available {
-			sb.WriteString(fmt.Sprintf("### Enterprise: %s\n\n", name))
+			fmt.Fprintf(&sb, "### Enterprise: %s\n\n", name)
 			sb.WriteString("> 🚨 **Alert:** Budget data is not available for this enterprise. ")
 			sb.WriteString("To access budget data, use a **classic Personal Access Token** (fine-grained PATs are not supported) with the `manage_billing:enterprise` scope, ")
 			sb.WriteString("and the authenticated user must be an **enterprise admin** or **billing manager**. ")
@@ -33,7 +33,7 @@ func generateBudgetOverview(report *renderers.ScanReport) string {
 			continue
 		}
 
-		sb.WriteString(fmt.Sprintf("### Enterprise: %s\n\n", name))
+		fmt.Fprintf(&sb, "### Enterprise: %s\n\n", name)
 
 		if len(budgets.Budgets) == 0 {
 			sb.WriteString("> 🚨 **Alert — No budgets configured.** There are no billing budgets defined for this enterprise. ")
@@ -56,8 +56,8 @@ func generateBudgetOverview(report *renderers.ScanReport) string {
 			}
 		}
 
-		sb.WriteString(fmt.Sprintf("> ✅ **%d budget(s) configured** — ", len(budgets.Budgets)))
-		sb.WriteString(fmt.Sprintf("%d with alerting enabled, %d with usage prevention.\n\n", alertingCount, preventCount))
+		fmt.Fprintf(&sb, "> ✅ **%d budget(s) configured** — ", len(budgets.Budgets))
+		fmt.Fprintf(&sb, "%d with alerting enabled, %d with usage prevention.\n\n", alertingCount, preventCount)
 
 		// Budget table.
 		sb.WriteString("| Scope | Entity | Product/SKU | Amount ($) | Alerting | Prevent Overage |\n")
@@ -79,8 +79,8 @@ func generateBudgetOverview(report *renderers.ScanReport) string {
 			if b.PreventFurtherUsage {
 				prevent = "✅ Yes"
 			}
-			sb.WriteString(fmt.Sprintf("| %s | %s | %s | %d | %s | %s |\n",
-				b.BudgetScope, entity, skus, b.BudgetAmount, alerting, prevent))
+			fmt.Fprintf(&sb, "| %s | %s | %s | %d | %s | %s |\n",
+				b.BudgetScope, entity, skus, b.BudgetAmount, alerting, prevent)
 		}
 		sb.WriteString("\n")
 
@@ -90,7 +90,7 @@ func generateBudgetOverview(report *renderers.ScanReport) string {
 		}
 		noPrevent := len(budgets.Budgets) - preventCount
 		if noPrevent > 0 {
-			sb.WriteString(fmt.Sprintf("> ⚠️ **Warning:** %d budget(s) do not prevent further usage when exceeded. Spending can continue past configured limits.\n\n", noPrevent))
+			fmt.Fprintf(&sb, "> ⚠️ **Warning:** %d budget(s) do not prevent further usage when exceeded. Spending can continue past configured limits.\n\n", noPrevent)
 		}
 	}
 

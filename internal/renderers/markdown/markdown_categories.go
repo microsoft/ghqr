@@ -79,9 +79,9 @@ func generateFindingsByCategory(allFindings []entityFindings) string {
 		}
 		affectedParts := buildAffectedLabel(entitySets)
 
-		sb.WriteString(fmt.Sprintf("### %s\n\n", displayName))
-		sb.WriteString(fmt.Sprintf("**Risk Level:** %s %s\n", severityEmoji[highestSev], titleCase(highestSev)))
-		sb.WriteString(fmt.Sprintf("**Affected Entities:** %s\n\n", affectedParts))
+		fmt.Fprintf(&sb, "### %s\n\n", displayName)
+		fmt.Fprintf(&sb, "**Risk Level:** %s %s\n", severityEmoji[highestSev], titleCase(highestSev))
+		fmt.Fprintf(&sb, "**Affected Entities:** %s\n\n", affectedParts)
 
 		sb.WriteString("#### Findings\n\n")
 
@@ -110,10 +110,10 @@ func generateFindingsByCategory(allFindings []entityFindings) string {
 				if f.Rec.LearnMore != "" {
 					learnMore = fmt.Sprintf("[Docs](%s)", f.Rec.LearnMore)
 				}
-				sb.WriteString(fmt.Sprintf("| %s %s | %s | %s | %s | %s |\n",
+				fmt.Fprintf(&sb, "| %s %s | %s | %s | %s | %s |\n",
 					severityEmoji[f.Rec.Severity], titleCase(f.Rec.Severity),
 					f.Entity, f.Rec.Issue, f.Rec.Recommendation, learnMore,
-				))
+				)
 			}
 			sb.WriteString("\n")
 		}
@@ -163,10 +163,10 @@ func generateFindingsByCategory(allFindings []entityFindings) string {
 				if g.Rec.LearnMore != "" {
 					learnMore = fmt.Sprintf("[Docs](%s)", g.Rec.LearnMore)
 				}
-				sb.WriteString(fmt.Sprintf("| %s %s | %s | %s | %d | %s |\n",
+				fmt.Fprintf(&sb, "| %s %s | %s | %s | %d | %s |\n",
 					severityEmoji[g.Rec.Severity], titleCase(g.Rec.Severity),
 					g.Rec.Issue, g.Rec.Recommendation, len(g.RepoSet), learnMore,
-				))
+				)
 			}
 		}
 

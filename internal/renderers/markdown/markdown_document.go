@@ -28,11 +28,11 @@ func generateMarkdown(report *renderers.ScanReport) string {
 	var sb strings.Builder
 
 	// === Header ===
-	sb.WriteString(fmt.Sprintf("# GitHub Assessment Report — %s\n\n", scopeName))
-	sb.WriteString(fmt.Sprintf("**Scope:** %s\n", scopeType))
-	sb.WriteString(fmt.Sprintf("**Generated:** %s\n", time.Now().Format("January 2, 2006")))
-	sb.WriteString(fmt.Sprintf("**Scan Coverage:** %d enterprises / %d GHES instances / %d organizations / %d repositories\n\n",
-		len(report.Enterprises), len(report.GHES), len(report.Organizations), len(report.Repositories)))
+	fmt.Fprintf(&sb, "# GitHub Assessment Report — %s\n\n", scopeName)
+	fmt.Fprintf(&sb, "**Scope:** %s\n", scopeType)
+	fmt.Fprintf(&sb, "**Generated:** %s\n", time.Now().Format("January 2, 2006"))
+	fmt.Fprintf(&sb, "**Scan Coverage:** %d enterprises / %d GHES instances / %d organizations / %d repositories\n\n",
+		len(report.Enterprises), len(report.GHES), len(report.Organizations), len(report.Repositories))
 	sb.WriteString("> 📊 This report provides an **executive-level summary**. Repository-level findings are\n")
 	sb.WriteString("> aggregated with affected-repository counts. For the complete per-repository breakdown,\n")
 	sb.WriteString("> refer to the accompanying **Excel report** (`.xlsx`) or the **JSON output** (`.json`).\n\n")

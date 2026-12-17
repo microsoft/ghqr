@@ -88,20 +88,20 @@ func generatePostureScorecard(report *renderers.ScanReport) string {
 			continue
 		}
 
-		sb.WriteString(fmt.Sprintf("| %s | %s | %d | %d | %d | %d | %d |\n",
+		fmt.Fprintf(&sb, "| %s | %s | %d | %d | %d | %d | %d |\n",
 			ef.EntityName, ef.EntityType,
 			counts["critical"], counts["high"], counts["medium"], counts["low"], counts["info"],
-		))
+		)
 	}
 
 	// Single aggregated row for all repositories.
 	if len(report.Repositories) > 0 {
 		label := fmt.Sprintf("Repositories — %d affected of %d scanned", reposWithFindings, len(report.Repositories))
-		sb.WriteString(fmt.Sprintf("| %s | repo | %d | %d | %d | %d | %d |\n",
+		fmt.Fprintf(&sb, "| %s | repo | %d | %d | %d | %d | %d |\n",
 			label,
 			repoSeverity["critical"], repoSeverity["high"], repoSeverity["medium"],
 			repoSeverity["low"], repoSeverity["info"],
-		))
+		)
 	}
 
 	return sb.String()
@@ -120,8 +120,8 @@ func generateRiskDistribution(counts map[string]int, total int) string {
 			pct = float64(count) / float64(total) * 100
 		}
 		emoji := severityEmoji[sev]
-		sb.WriteString(fmt.Sprintf("| %s %s | %d | %.0f%% |\n",
-			emoji, titleCase(sev), count, pct))
+		fmt.Fprintf(&sb, "| %s %s | %d | %.0f%% |\n",
+			emoji, titleCase(sev), count, pct)
 	}
 
 	return sb.String()
