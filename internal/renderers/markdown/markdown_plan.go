@@ -47,21 +47,21 @@ func generateRemediationPlan(allFindings []entityFindings) string {
 	sb.WriteString("> Address all **critical** and **high** severity issues. These represent the\n")
 	sb.WriteString("> highest risk to your organization and should be resolved within the first month.\n\n")
 	sb.WriteString(renderPlanTable(sprint30))
-	sb.WriteString(fmt.Sprintf("\n**Expected outcome:** Eliminate all %d critical and high-severity risks, establishing a secure baseline for branch protection, vulnerability scanning, and access controls.\n\n---\n\n", len(sprint30)))
+	fmt.Fprintf(&sb, "\n**Expected outcome:** Eliminate all %d critical and high-severity risks, establishing a secure baseline for branch protection, vulnerability scanning, and access controls.\n\n---\n\n", len(sprint30))
 
 	// 60-Day Sprint
 	sb.WriteString("### 60-Day Sprint — High-Priority Improvements 🟠\n\n")
 	sb.WriteString("> Address all **medium** severity issues and any high-effort critical/high fixes\n")
 	sb.WriteString("> that couldn't be completed in the 30-day sprint.\n\n")
 	sb.WriteString(renderPlanTable(sprint60))
-	sb.WriteString(fmt.Sprintf("\n**Expected outcome:** Close all %d medium-severity gaps, improving governance, access controls, and cost optimization across the environment.\n\n---\n\n", len(sprint60)))
+	fmt.Fprintf(&sb, "\n**Expected outcome:** Close all %d medium-severity gaps, improving governance, access controls, and cost optimization across the environment.\n\n---\n\n", len(sprint60))
 
 	// 90-Day Sprint
 	sb.WriteString("### 90-Day Sprint — Strategic Hardening 🟡\n\n")
 	sb.WriteString("> Address all **low** severity issues, implement process improvements, and\n")
 	sb.WriteString("> establish ongoing governance controls.\n\n")
 	sb.WriteString(renderPlanTable(sprint90))
-	sb.WriteString(fmt.Sprintf("\n**Expected outcome:** Complete all %d remaining improvements, achieving a fully hardened environment with community health documentation, automated branch cleanup, and long-term maintenance practices.\n\n", len(sprint90)))
+	fmt.Fprintf(&sb, "\n**Expected outcome:** Complete all %d remaining improvements, achieving a fully hardened environment with community health documentation, automated branch cleanup, and long-term maintenance practices.\n\n", len(sprint90))
 
 	return sb.String()
 }
@@ -124,14 +124,14 @@ func renderPlanTable(items []planItem) string {
 			totalEntities += len(set)
 		}
 
-		sb.WriteString(fmt.Sprintf("| %d | %s | %s | %d | %s | %s |\n",
+		fmt.Fprintf(&sb, "| %d | %s | %s | %d | %s | %s |\n",
 			priority,
 			entry.Rec.Recommendation,
 			displayCat,
 			totalEntities,
 			effort,
 			suggestOwner(entry.Rec.Category),
-		))
+		)
 		priority++
 	}
 
